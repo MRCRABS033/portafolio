@@ -4,7 +4,7 @@ import { Code, Server, Database, GitBranch, Mail, Github, Linkedin, Terminal, Br
 
 export default function Portfolio() {
   const [activeSection, setActiveSection] = useState('about');
-  const [language, setLanguage] = useState('es'); // 'es' for Spanish, 'en' for English
+  const [language, setLanguage] = useState<Lang>('es'); // 'es' for Spanish, 'en' for English
 
   // Translation dictionaries
   const translations = {
@@ -170,8 +170,9 @@ export default function Portfolio() {
         text: '© 2025 Backend Developer. Built with Next.js'
       }
     }
-  };
+  } as const;
 
+  type Lang = keyof typeof translations;
   // Current translations
   const t= translations[language];
 
@@ -197,7 +198,8 @@ export default function Portfolio() {
       highlight: t.projects.scalable
     }
   ];
-
+  const sections = ["about"] as const;
+  type Section = typeof sections[number];
   // Dynamic skills with translations
   const getSkills = () => {
     const skillsData = {
@@ -225,7 +227,7 @@ export default function Portfolio() {
             </div>
             <div className="flex items-center gap-6">
               <nav className="flex gap-6">
-                {['about'].map((section) => (
+                {sections.map((section :Section) => (
                   <button
                     key={section}
                     onClick={() => setActiveSection(section)}
@@ -235,7 +237,10 @@ export default function Portfolio() {
                         : 'text-[#999] hover:text-[#e8e8e8]'
                     }`}
                   >
-                    {t.nav[section]}
+                    {
+                      
+                    t.nav[section]}
+                    
                   </button>
                 ))}
               </nav>
