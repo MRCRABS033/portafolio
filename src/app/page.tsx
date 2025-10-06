@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from 'react';
-import { Code, Server, Database, GitBranch, Mail, Github, Linkedin, Terminal, Briefcase, GraduationCap, ExternalLink, Award, User, MapPin, Calendar, BookOpen, Languages } from 'lucide-react';
+import { Code, Server,Mail, Github, Linkedin, Terminal, Briefcase, ExternalLink, Award, User, MapPin, Calendar, BookOpen, Languages } from 'lucide-react';
 
 export default function Portfolio() {
   const [activeSection, setActiveSection] = useState('about');
@@ -619,7 +619,7 @@ export default function Portfolio() {
         <span className="text-[#a3a3a3]">@</span>
         <span className="text-[#c4b5fd]">mramdev</span>
         <span className="text-[#a3a3a3]">:$</span>
-        <span className="ml-2">echo "{t.footer.text}"</span>
+        <span className="ml-2">echo {t.footer.text}</span>
       </div>
     </div>
 
